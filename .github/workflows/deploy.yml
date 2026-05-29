@@ -1,0 +1,28 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Deploy to Vercel
+        run: |
+          npx vercel deploy --prod \
+            --token=${{ secrets.VERCEL_TOKEN }} \
+            --scope=coo-jslees-projects \
+            --yes
+        env:
+          VERCEL_ORG_ID: team_CkJ8xOwV1g4JvtXaotQSYzmi
+          VERCEL_PROJECT_ID: prj_foinH5oor07AfQ0slbMJm7JdN8TB

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KS인더스트리 투자분석보고서 | SMB투자파트너스</title>
+<style>
+  :root {
+    --primary: #1a2f5a;
+    --accent: #2563eb;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --green: #16a34a;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ── Header ── */
+  .report-header {
+    background: linear-gradient(135deg, #1a2f5a 0%, #2d4a8a 100%);
+    color: white;
+    padding: 48px 0 36px;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .firm-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #cbd5e1;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .report-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .report-subtitle {
+    font-size: 14px;
+    color: #93c5fd;
+    margin-bottom: 24px;
+  }
+  .meta-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #cbd5e1;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 16px;
+  }
+  .meta-item strong { color: #93c5fd; }
+
+  /* ── Verdict Banner ── */
+  .verdict-banner {
+    max-width: 960px;
+    margin: 28px auto;
+    padding: 0 32px;
+  }
+  .verdict-box {
+    background: #fef2f2;
+    border: 2px solid #fca5a5;
+    border-left: 6px solid #dc2626;
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .verdict-icon { font-size: 28px; flex-shrink: 0; line-height: 1; }
+  .verdict-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #dc2626;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .verdict-text {
+    font-size: 14px;
+    color: #7f1d1d;
+    line-height: 1.6;
+  }
+
+  /* ── Layout ── */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 32px 60px;
+  }
+
+  /* ── KPI Cards ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 700px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .kpi-value { font-size: 22px; font-weight: 700; color: var(--primary); line-height: 1.2; }
+  .kpi-value.red { color: var(--red); }
+  .kpi-value.green { color: var(--green); }
+  .kpi-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* ── Section ── */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-header .num {
+    background: rgba(255,255,255,0.2);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .section-body { padding: 20px; }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 8px 0;
+  }
+  thead th {
+    background: #f1f5f9;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #f8fafc; }
+  td.num, th.num { text-align: right; }
+  .highlight-row td { background: #eff6ff; font-weight: 600; }
+  .total-row td { background: #f1f5f9; font-weight: 700; border-top: 2px solid var(--border); }
+
+  /* ── Risk Badges ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .badge-red { background: #fee2e2; color: #dc2626; }
+  .badge-yellow { background: #fef3c7; color: #d97706; }
+  .badge-green { background: #dcfce7; color: #16a34a; }
+  .badge-blue { background: #dbeafe; color: #2563eb; }
+
+  /* ── Risk Table ── */
+  .risk-table td:first-child { width: 28%; font-weight: 600; }
+
+  /* ── Bull/Bear Cards ── */
+  .bb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .bb-grid { grid-template-columns: 1fr; } }
+  .bb-card { border-radius: 8px; padding: 16px; }
+  .bb-bull { background: #f0fdf4; border: 1px solid #86efac; }
+  .bb-bear { background: #fff7f7; border: 1px solid #fca5a5; }
+  .bb-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .bb-bull .bb-title { color: #16a34a; }
+  .bb-bear .bb-title { color: #dc2626; }
+  .bb-list { list-style: none; }
+  .bb-list li {
+    padding: 5px 0;
+    font-size: 13px;
+    display: flex;
+    gap: 8px;
+  }
+  .bb-list li::before { flex-shrink: 0; }
+  .bb-bull .bb-list li::before { content: "✅"; }
+  .bb-bear .bb-list li::before { content: "⚠️"; }
+
+  /* ── Checklist ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    align-items: flex-start;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "☐";
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── Alert / Callout ── */
+  .callout {
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .callout-icon { flex-shrink: 0; }
+  .callout-warn { background: #fffbeb; border: 1px solid #fcd34d; }
+  .callout-info { background: #eff6ff; border: 1px solid #93c5fd; }
+  .callout-danger { background: #fef2f2; border: 1px solid #fca5a5; }
+
+  /* ── Shareholding Bar ── */
+  .shareholder-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+  .sh-name { width: 180px; flex-shrink: 0; }
+  .sh-bar-wrap { flex: 1; background: #e2e8f0; border-radius: 4px; height: 10px; }
+  .sh-bar { height: 10px; border-radius: 4px; background: var(--accent); }
+  .sh-pct { width: 50px; text-align: right; font-weight: 600; color: var(--primary); }
+
+  /* ── Trend Chip ── */
+  .trend-up { color: #16a34a; font-weight: 700; }
+  .trend-dn { color: #dc2626; font-weight: 700; }
+  .trend-nt { color: var(--muted); }
+
+  /* ── Footer ── */
+  .report-footer {
+    background: var(--primary);
+    color: #94a3b8;
+    font-size: 11px;
+    text-align: center;
+    padding: 20px 32px;
+    line-height: 1.8;
+  }
+
+  /* ── Utils ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+  .spacer { height: 12px; }
+  .label-sm { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.5px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<div class="report-header">
+  <div class="header-inner">
+    <div class="firm-badge">SMB투자파트너스 · 투자검토팀</div>
+    <div class="report-title">케이에스인더스트리(주) 투자분석보고서</div>
+    <div class="report-subtitle">제23기 1분기 분기보고서 (2026.05.15 공시) 기반 분석</div>
+    <div class="meta-row">
+      <span><strong>작성일</strong> &nbsp;2026년 5월 29일</span>
+      <span><strong>분류</strong> &nbsp;내부 검토용 (비공개)</span>
+      <span><strong>대상회사</strong> &nbsp;㈜케이에스인더스트리 (KOSDAQ)</span>
+      <span><strong>업종</strong> &nbsp;선박용 크레인 제조 · 기자재</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════ VERDICT ════ -->
+<div class="verdict-banner">
+  <div class="verdict-box">
+    <div class="verdict-icon">🔴</div>
+    <div>
+      <div class="verdict-label">투자 결론 — 유보 (Watch)</div>
+      <div class="verdict-text">
+        2025년 매출 성장(+59.8% YoY)과 수주잔고 626억 원은 긍정적이나, <strong>3년 연속 영업적자 · 누적결손 493억 원 · 빈번한 최대주주 교체 · 전환사채 대규모 발행으로 인한 희석 리스크</strong>가 복합적으로 작용.
+        <br>2026년 연간 흑자 전환 및 지배구조 안정화 확인 전까지 투자 결정 유보를 권고.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MAIN ════ -->
+<div class="main">
+
+  <!-- KPI 카드 -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">23기 1Q 매출액</div>
+      <div class="kpi-value">104억</div>
+      <div class="kpi-note trend-up">▲ +15.3% YoY</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">수주잔고</div>
+      <div class="kpi-value green">626억</div>
+      <div class="kpi-note">연 매출 1.6배 커버</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">영업이익률</div>
+      <div class="kpi-value red">-7.6%</div>
+      <div class="kpi-note trend-up">전기 -11.7% 대비 개선</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">누적결손금</div>
+      <div class="kpi-value red">-493억</div>
+      <div class="kpi-note trend-dn">▼ 지속 확대 중</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">매출총이익률</div>
+      <div class="kpi-value green">20.9%</div>
+      <div class="kpi-note trend-up">22기 1Q 7.4% → 대폭 개선</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">가동률</div>
+      <div class="kpi-value green">87.1%</div>
+      <div class="kpi-note trend-up">3년 연속 상승</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">부채비율</div>
+      <div class="kpi-value">86.7%</div>
+      <div class="kpi-note trend-dn">전기말 74.8% → 악화</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">신용등급</div>
+      <div class="kpi-value" style="font-size:18px;">B / BB</div>
+      <div class="kpi-note">이크레더블 / 한국기업데이터</div>
+    </div>
+  </div>
+
+  <!-- 1. 회사 개요 -->
+  <div class="section">
+    <div class="section-header"><span class="num">1</span> 회사 개요</div>
+    <div class="section-body">
+      <div class="two-col">
+        <div>
+          <table>
+            <thead><tr><th>항목</th><th>내용</th></tr></thead>
+            <tbody>
+              <tr><td>회사명</td><td>㈜케이에스인더스트리 (KSI)</td></tr>
+              <tr><td>상장</td><td>코스닥 (2009.11.06)</td></tr>
+              <tr><td>설립</td><td>2004년 6월 3일 (업력 22년)</td></tr>
+              <tr><td>대표이사</td><td>송병권</td></tr>
+              <tr><td>본점</td><td>경남 함안군 군북면 석교천길 223</td></tr>
+              <tr><td>신용등급</td><td>B (이크레더블) / BB (한국기업데이터)</td></tr>
+              <tr><td>주요사업</td><td>선박용 크레인 제조 · 기자재 판매 · 화장품</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="label-sm">연혁 주요 사건</div>
+          <table>
+            <thead><tr><th>연도</th><th>사건</th></tr></thead>
+            <tbody>
+              <tr><td>2004</td><td>회사 설립 (디엠씨주식회사)</td></tr>
+              <tr><td>2009</td><td>코스닥 상장</td></tr>
+              <tr><td>2018</td><td>서울회생법원 회생절차 개시</td></tr>
+              <tr><td>2019</td><td>회생절차 종결, 상상인인더스트리로 상호변경</td></tr>
+              <tr><td>2024.05</td><td>케이에스인더스트리로 상호변경</td></tr>
+              <tr><td>2025.03</td><td>최대주주 변경 (이엘엠 → KSI1호투자조합)</td></tr>
+              <tr><td>2026.01</td><td>유상증자 800억 규모 완료</td></tr>
+            </tbody>
+          </table>
+          <div class="callout callout-warn" style="margin-top:12px;">
+            <span class="callout-icon">⚠️</span>
+            <span><strong>지배구조 불안정</strong>: 2018년 회생 이후 최대주주가 4회 이상 교체. 현 최대주주(KSI1호 성장투자조합) 지분율 15.35%로 지배력 취약.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 주주 구성 -->
+  <div class="section">
+    <div class="section-header"><span class="num">2</span> 주주 구성 (2026.03.31 기준)</div>
+    <div class="section-body">
+      <div class="shareholder-row">
+        <div class="sh-name">기타주주</div>
+        <div class="sh-bar-wrap"><div class="sh-bar" style="width:75.13%; background:#94a3b8;"></div></div>
+        <div class="sh-pct">75.13%</div>
+      </div>
+      <div class="shareholder-row">
+        <div class="sh-name">KSI 1호 성장투자조합</div>
+        <div class="sh-bar-wrap"><div class="sh-bar" style="width:15.35%;"></div></div>
+        <div class="sh-pct">15.35%</div>
+      </div>
+      <div class="shareholder-row">
+        <div class="sh-name">이엘엠시스템㈜</div>
+        <div class="sh-bar-wrap"><div class="sh-bar" style="width:7.71%; background:#60a5fa;"></div></div>
+        <div class="sh-pct">7.71%</div>
+      </div>
+      <div class="shareholder-row">
+        <div class="sh-name">㈜티아이티엘 (우선주)</div>
+        <div class="sh-bar-wrap"><div class="sh-bar" style="width:1.81%; background:#a78bfa;"></div></div>
+        <div class="sh-pct">1.81%</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="callout callout-danger">
+        <span class="callout-icon">🔴</span>
+        <span><strong>희석 경고</strong>: 발행주식 수 18,779,448주(2023) → 39,641,948주(2026.1Q) — 3년간 <strong>2.1배</strong> 증가. 유동성전환사채 62.8억 + FV금융부채 106억 잔존으로 추가 희석 위험.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 사업 분석 -->
+  <div class="section">
+    <div class="section-header"><span class="num">3</span> 사업 분석</div>
+    <div class="section-body">
+      <div class="label-sm">3-1. 사업부문별 매출 (23기 1분기)</div>
+      <table>
+        <thead>
+          <tr><th>사업부문</th><th class="num">매출 (백만원)</th><th class="num">비중</th><th class="num">수출비중</th></tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row"><td>선박구성부품 제조</td><td class="num">6,683</td><td class="num">64.2%</td><td class="num">80.2%</td></tr>
+          <tr><td>기자재 판매 및 수리</td><td class="num">1,297</td><td class="num">12.5%</td><td class="num">2.8%</td></tr>
+          <tr><td>화장품 제조·판매 외</td><td class="num">2,421</td><td class="num">23.3%</td><td class="num">68.1%</td></tr>
+          <tr class="total-row"><td>합계</td><td class="num">10,401</td><td class="num">100%</td><td class="num">67.7%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="spacer"></div>
+      <div class="label-sm">3-2. 주요 고객 매출 추이</div>
+      <table>
+        <thead>
+          <tr><th>거래처</th><th class="num">23기 1Q</th><th class="num">22기 1Q</th><th class="num">증감률</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>현대중공업 그룹</td><td class="num">5,274백만</td><td class="num">4,154백만</td><td class="num trend-up">▲ +27.0%</td></tr>
+          <tr><td>삼성중공업</td><td class="num">1,331백만</td><td class="num">470백만</td><td class="num trend-up">▲ +183.2%</td></tr>
+          <tr><td>㈜딘텍</td><td class="num">558백만</td><td class="num">1,022백만</td><td class="num trend-dn">▼ -45.4%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="spacer"></div>
+      <div class="label-sm">3-3. 수주잔고 (2026.03.31)</div>
+      <table>
+        <thead>
+          <tr><th>품목</th><th class="num">수주잔고</th></tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row"><td>선박구성부품 제조</td><td class="num">598억 원</td></tr>
+          <tr><td>기자재 판매 및 수리</td><td class="num">27억 원</td></tr>
+          <tr class="total-row"><td>합계</td><td class="num">626억 원</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-info" style="margin-top:12px;">
+        <span class="callout-icon">ℹ️</span>
+        <span>수주잔고 626억 원 = 2025년 연간 매출(394억)의 <strong>약 1.6배</strong> 수준 — 단기 매출 가시성 양호.</span>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="label-sm">3-4. 생산 현황</div>
+      <table>
+        <thead>
+          <tr><th>구분</th><th class="num">23기 1Q</th><th class="num">22기</th><th class="num">21기</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>생산능력 (대)</td><td class="num">84</td><td class="num">336</td><td class="num">336</td></tr>
+          <tr><td>생산실적 (대)</td><td class="num">74</td><td class="num">276</td><td class="num">194</td></tr>
+          <tr class="highlight-row"><td>가동률</td><td class="num trend-up">87.1%</td><td class="num trend-up">82.1%</td><td class="num">57.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4. 재무 분석 -->
+  <div class="section">
+    <div class="section-header"><span class="num">4</span> 재무 분석</div>
+    <div class="section-body">
+
+      <div class="label-sm">4-1. 재무상태표 요약 (연결, 단위: 백만원)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th class="num">23기 1Q<br><small>2026.03</small></th>
+            <th class="num">22기말<br><small>2025.12</small></th>
+            <th class="num">21기말<br><small>2024.12</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>유동자산</td><td class="num">36,218</td><td class="num">18,664</td><td class="num">25,980</td></tr>
+          <tr><td>&nbsp;&nbsp;현금 및 현금성</td><td class="num trend-up">22,604</td><td class="num">3,382</td><td class="num">11,327</td></tr>
+          <tr><td>&nbsp;&nbsp;매출채권</td><td class="num">3,083</td><td class="num">3,865</td><td class="num">5,701</td></tr>
+          <tr><td>&nbsp;&nbsp;재고자산</td><td class="num">7,277</td><td class="num">6,888</td><td class="num">6,827</td></tr>
+          <tr><td>비유동자산</td><td class="num">42,145</td><td class="num">42,529</td><td class="num">39,838</td></tr>
+          <tr><td>&nbsp;&nbsp;유형자산</td><td class="num">27,683</td><td class="num">27,973</td><td class="num">27,023</td></tr>
+          <tr class="total-row"><td>자산총계</td><td class="num">78,364</td><td class="num">61,193</td><td class="num">65,819</td></tr>
+          <tr><td>유동부채</td><td class="num">23,470</td><td class="num">13,371</td><td class="num">18,614</td></tr>
+          <tr><td>&nbsp;&nbsp;유동성전환사채</td><td class="num trend-dn">6,281</td><td class="num">5,305</td><td class="num">—</td></tr>
+          <tr><td>&nbsp;&nbsp;당기손익FV금융부채</td><td class="num trend-dn">10,608</td><td class="num">1,210</td><td class="num">—</td></tr>
+          <tr><td>비유동부채 (장기차입 120억 포함)</td><td class="num">12,913</td><td class="num">12,818</td><td class="num">10,373</td></tr>
+          <tr class="total-row"><td>부채총계</td><td class="num">36,383</td><td class="num">26,189</td><td class="num">28,987</td></tr>
+          <tr><td>자본금</td><td class="num">19,821</td><td class="num">16,723</td><td class="num">15,324</td></tr>
+          <tr><td>기타불입자본</td><td class="num">71,443</td><td class="num">66,537</td><td class="num">62,542</td></tr>
+          <tr><td style="color:var(--red);font-weight:600;">이익잉여금 (결손금)</td><td class="num trend-dn" style="color:var(--red);">(49,283)</td><td class="num" style="color:var(--red);">(48,256)</td><td class="num" style="color:var(--red);">(41,035)</td></tr>
+          <tr class="total-row"><td>자본총계</td><td class="num">41,981</td><td class="num">35,004</td><td class="num">36,831</td></tr>
+        </tbody>
+      </table>
+
+      <div class="spacer"></div>
+      <div class="label-sm">4-2. 손익계산서 (연결, 단위: 백만원)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th class="num">23기 1Q</th>
+            <th class="num">22기 1Q</th>
+            <th class="num">22기 (연간)</th>
+            <th class="num">21기 (연간)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row"><td>매출액</td><td class="num">10,401</td><td class="num">9,021</td><td class="num">39,447</td><td class="num">24,687</td></tr>
+          <tr><td>매출총이익</td><td class="num">2,172</td><td class="num">669</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>매출총이익률</td><td class="num trend-up">20.9%</td><td class="num">7.4%</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td style="color:var(--red);">영업손실</td><td class="num trend-dn">(794)</td><td class="num">(1,756)</td><td class="num">(4,621)</td><td class="num">(749)</td></tr>
+          <tr><td>영업이익률</td><td class="num trend-up">-7.6%</td><td class="num">-19.5%</td><td class="num">-11.7%</td><td class="num">-3.0%</td></tr>
+          <tr><td>금융비용</td><td class="num">531</td><td class="num">364</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr class="total-row"><td style="color:var(--red);">당기순손실</td><td class="num" style="color:var(--red);">(1,026)</td><td class="num" style="color:var(--red);">(1,946)</td><td class="num" style="color:var(--red);">(7,256)</td><td class="num" style="color:var(--red);">(5,133)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="spacer"></div>
+      <div class="label-sm">4-3. 현금흐름 (23기 1분기, 단위: 백만원)</div>
+      <table>
+        <thead><tr><th>구분</th><th class="num">금액</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>영업활동현금흐름</td><td class="num trend-up">+155</td><td>전기 -1,715 → <strong>흑자 전환</strong></td></tr>
+          <tr><td>투자활동현금흐름</td><td class="num">+1,025</td><td>단기대여금 회수 등</td></tr>
+          <tr><td>재무활동현금흐름</td><td class="num">+17,989</td><td>전환사채 +10,100 / 유상증자 +8,004</td></tr>
+          <tr class="total-row"><td>기말 현금</td><td class="num trend-up">22,604</td><td>단기 유동성 위기 없음</td></tr>
+        </tbody>
+      </table>
+
+      <div class="spacer"></div>
+      <div class="label-sm">4-4. 핵심 재무비율</div>
+      <table>
+        <thead><tr><th>지표</th><th class="num">23기 1Q</th><th class="num">22기말</th><th>평가</th></tr></thead>
+        <tbody>
+          <tr><td>부채비율</td><td class="num">86.7%</td><td class="num">74.8%</td><td><span class="badge badge-yellow">주의</span> 급증</td></tr>
+          <tr><td>유동비율</td><td class="num">154.3%</td><td class="num">139.6%</td><td><span class="badge badge-green">양호</span></td></tr>
+          <tr><td>영업이익률</td><td class="num">-7.6%</td><td class="num">-11.7%</td><td><span class="badge badge-yellow">개선중</span></td></tr>
+          <tr><td>매출총이익률</td><td class="num">20.9%</td><td class="num">—</td><td><span class="badge badge-green">회복</span></td></tr>
+          <tr><td>누적결손금 / 자본총계</td><td class="num" style="color:var(--red);">117%</td><td class="num" style="color:var(--red);">138%</td><td><span class="badge badge-red">위험</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 5. 위험 분석 -->
+  <div class="section">
+    <div class="section-header"><span class="num">5</span> 위험 요소 분석</div>
+    <div class="section-body">
+      <div class="label-sm">🔴 高위험</div>
+      <table class="risk-table">
+        <thead><tr><th>위험 항목</th><th>세부 내용</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-red">지배구조</span></td>
+            <td>2018년 회생 이후 최대주주 4회 교체. 현 최대주주 지분 15.35%로 지배력 미약 — 경영권 분쟁 가능성 상시 존재</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-red">CB 희석</span></td>
+            <td>유동성전환사채 62.8억 + FV금융부채 106억 = 총 169억 원 규모 CB 관련 부채. 추가 전환 시 주가 희석 가속</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-red">연속 영업적자</span></td>
+            <td>21기~23기 1Q 3년 이상 영업손실 지속. 수익성 회복 시점 불확실</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-red">누적결손 492억</span></td>
+            <td>자본총계(419억) 초과. 추가 손실 누적 시 자본 잠식 위험</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="spacer"></div>
+      <div class="label-sm">🟡 中위험</div>
+      <table class="risk-table">
+        <thead><tr><th>위험 항목</th><th>세부 내용</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-yellow">고객 집중</span></td>
+            <td>현대중공업 그룹 의존도 약 50%. 발주 감소 시 직접 타격</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-yellow">조선 사이클</span></td>
+            <td>조선업 경기 하강 시 수주잔고 소진 후 신규 수주 급감 위험</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-yellow">사업 다각화</span></td>
+            <td>정관에 76개 사업목적 추가 불구 대부분 미영위 또는 철회 — 전략 부재 우려</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-yellow">원자재</span></td>
+            <td>강재 96% 집중 조달. 국제 철강 가격 상승 시 수익성 직접 압박</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-yellow">환율</span></td>
+            <td>수출 비중 67.7% (USD). 원화 강세 지속 시 매출 실현액 감소</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6. Bull / Bear -->
+  <div class="section">
+    <div class="section-header"><span class="num">6</span> 투자 검토 — Bull vs. Bear</div>
+    <div class="section-body">
+      <div class="bb-grid">
+        <div class="bb-card bb-bull">
+          <div class="bb-title">✅ Bull Case — 긍정 요인</div>
+          <ul class="bb-list">
+            <li>매출 급성장: 247억(2024) → 394억(2025) → 연율화 420억+(2026)</li>
+            <li>매출총이익률 7.4% → 20.9% 대폭 개선 — 원가 구조 개선 가시화</li>
+            <li>수주잔고 626억 (연 매출 1.6배) — 단기 매출 가시성 확보</li>
+            <li>영업현금흐름 처음으로 흑자 전환 (+155백만)</li>
+            <li>가동률 57.7% → 82.1% → 87.1% — 3년 연속 상승</li>
+            <li>현대·삼성중공업 매출 각 +27%, +183% 성장</li>
+            <li>조선업 업황 호조 지속 — 고부가가치 선종 발주 확대</li>
+          </ul>
+        </div>
+        <div class="bb-card bb-bear">
+          <div class="bb-title">⚠️ Bear Case — 부정 요인</div>
+          <ul class="bb-list">
+            <li>2018년 회생 이후 최대주주 4회 교체 — 경영 연속성 문제</li>
+            <li>CB·유상증자 반복: 주식 수 3년간 2.1배 증가</li>
+            <li>누적결손 492억 — 자본 초과 결손 상태</li>
+            <li>3년 연속 영업적자 — 흑자 전환 시점 불명확</li>
+            <li>FV금융부채 106억 — 시가평가 변동성 리스크</li>
+            <li>76개 사업목적 추가에도 대부분 투자 철회</li>
+            <li>장기차입금 120억 원 상환 계획 미확인</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. 추가 확인 -->
+  <div class="section">
+    <div class="section-header"><span class="num">7</span> 추가 확인 필요 사항 (Due Diligence)</div>
+    <div class="section-body">
+      <ul class="checklist">
+        <li>현 최대주주(KSI 1호 성장투자조합) 실체 및 투자 목적 파악 — 재매각 의도 여부 확인 필수</li>
+        <li>미상환 전환사채(CB) 잔액·전환가격·만기 상세 내역 입수 및 희석 시나리오 분석</li>
+        <li>장기차입금 120억 원 대주은행 및 상환 일정 확인</li>
+        <li>당기손익FV금융부채 106억 원 구성 내역 및 기초자산 파악</li>
+        <li>화장품 자회사(에스앤씨코스앤드트레이딩) 사업 실사 — 지속가능성 검토</li>
+        <li>2026년 신규 수주 파이프라인 및 주요 고객사 발주 계획 확인</li>
+        <li>손익분기점 매출 산출 — 2026년 연간 흑자 전환 가능 매출 수준 검토</li>
+        <li>함안군 이전 공장(2025.02) 현장 실사 — 설비 상태·인력 현황 확인</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. 결론 -->
+  <div class="section">
+    <div class="section-header"><span class="num">8</span> 최종 결론</div>
+    <div class="section-body">
+      <div class="callout callout-danger">
+        <span class="callout-icon" style="font-size:20px;">🔴</span>
+        <div>
+          <strong>투자 결론: 유보 (Watch)</strong><br>
+          케이에스인더스트리는 한국 조선업 회복세 수혜주로서 매출 성장·가동률 상승·수주잔고 확보 측면에서 뚜렷한 개선 신호를 보이고 있습니다.<br><br>
+          그러나 <strong>회생 이후 지배구조 불안정, 3년 연속 영업적자, 492억 원 누적결손, 전환사채 반복 발행</strong>이라는 구조적 위험이 병존합니다.<br><br>
+          <strong>투자 재검토 트리거:</strong>
+          <ul style="margin-top:8px; padding-left:20px; font-size:13px;">
+            <li>2026년 연간 영업이익 흑자 전환 확인</li>
+            <li>최대주주 지배구조 안정화 (추가 CB 발행 중단)</li>
+            <li>미상환 CB 상세 내역 파악 및 희석 리스크 정량화</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- ════ FOOTER ════ -->
+<div class="report-footer">
+  본 보고서는 공개된 분기보고서(제23기 1분기, 2026.05.15 공시)를 기초로 작성되었으며, 투자 권유가 아닌 내부 검토 목적으로 작성되었습니다.<br>
+  실제 투자 결정 전 추가 실사(현장 방문, 경영진 인터뷰, 재무 실사)를 반드시 수행하시기 바랍니다.<br><br>
+  <strong style="color:#cbd5e1;">SMB투자파트너스 투자검토팀</strong> &nbsp;|&nbsp; 작성일: 2026년 5월 29일
+</div>
+
+</body>
+</html>
